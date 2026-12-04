@@ -61,7 +61,9 @@ export interface IDropdownProps extends HTMLAttributes<HTMLDivElement> {
 }
 export const defaultClassNames = {
 	groupClassname: "flex inline-block text-left",
-	itemsClassname: "mt-2 origin-bottom-right rounded bg-white shadow-lg z-[99999] border border-gray-300 p-1",
+	// surface-raised: one step lighter than the page in dark mode
+	itemsClassname:
+		"surface-raised mt-2 origin-bottom-right rounded bg-white shadow-lg z-[99999] border border-gray-300 p-1",
 	itemClassname:
 		"group flex font-sans  cursor-pointer items-center px-3 py-1 text-sm transition-all hover:bg-gray-100 hover:text-gray-900 justify-between gap-4 ",
 	activeItemClassname: "block px-4 py-2 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 hover:text-gray-900",

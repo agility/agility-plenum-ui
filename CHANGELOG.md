@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.8.0
+
+### Added: dark mode (PROD-3553)
+
+Set `data-mode="dark"` on `<html>` and every Plenum component, and every class from the preset, switches to
+dark colours that meet WCAG AA. Without the attribute nothing changes: every class keeps its 2.7.0 colour.
+
+-   **Colours are CSS variables.** White, the greys (`gray-*`, `neutral-*`), `warm-*`, the black hover
+    tints (`transparent-black-03` to `-10`) and the status tints (`50` to `200` of red, error, orange,
+    warning, yellow, amber, green, success, teal, cyan, lightBlue, blue, pink, rose and secondary) read
+    `--plenum-*` variables. Their light values are the 2.7.0 values.
+-   **Each kind of class follows the mode its own way**, because one colour can't do every job in dark mode:
+    -   `text-white` stays white, since it sits on blue, red and avatar colours.
+    -   Status text (`600` to `900`) uses the hue's light shades. Blue text (`text-primary-*`) uses
+        `#8FB2FB`. `text-transparent-black-*` becomes white at the same strength.
+    -   `bg-gray-400` to `bg-gray-950` stay dark surfaces (tooltips, avatars), so white text on them still
+        reads.
+    -   Blue lines (`border-`, `ring-`, `outline-`, `divide-primary-*`) use `#5C8DF8`, so focus clears 3:1.
+        `bg-primary-*` doesn't change, so the primary button stays blue-600.
+-   **Raised layers.** `[role="dialog"]`, `[role="menu"]`, `[role="listbox"]` and the new `surface-raised`
+    class are one step lighter than the page. The `Dropdown` and `DropdownWithMultiSelect` panels use
+    `surface-raised`.
+-   **A `dark:` variant** on `data-mode="dark"`, for colours a consumer sets by hand.
+-   Form inputs (the forms plugin gives them a fixed white), `color-scheme` and the page background follow
+    the mode.
+-   Storybook has a Light / Dark switch in the toolbar.
+-   `tests/tailwind.preset.test.js` checks that the light values are unchanged and that the dark pairings
+    meet AA.
+
+### Changed
+
+-   `DropdownWithMultiSelect`: the option hover is `transparent-black-03` instead of an arbitrary `rgba`,
+    so it follows the mode.
+
 ## 2.7.0
 
 ### Changed: the primary colour is blue (PROD-2966)
