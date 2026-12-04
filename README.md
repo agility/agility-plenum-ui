@@ -49,6 +49,17 @@ module.exports = {
 }
 ```
 
+### Dark mode
+
+Set `data-mode="dark"` on `<html>` to switch Plenum, and every class from the preset, to dark colours that
+meet WCAG AA. Remove it to go back. Without it, every colour is what it was before dark mode existed.
+
+-   Colours are CSS variables (`--plenum-*`), so no component needs a `dark:` class to follow the mode.
+-   Put `surface-raised` on a floating panel (a popover, a custom menu) that has no `dialog`, `menu` or
+    `listbox` role, so it's one step lighter than the page, as dialogs and menus are.
+-   For a colour you set by hand (an arbitrary value, a bright badge whose text must stay black), use the
+    `dark:` variant, which applies under `data-mode="dark"`.
+
 ## Installation
 
 You can install the Plenum library using npm or yarn:
