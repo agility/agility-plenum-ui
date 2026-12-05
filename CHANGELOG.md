@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.8.1
+
+### Fixed: the `primary` Loader's track in dark mode
+
+The ring behind the moving arc was `border-transparent-black-20`, which stays black in dark mode and can't be seen on
+the dark page. It now uses `rgb(var(--plenum-tint) / 0.2)`: the same black at 20% in light mode (no visible change),
+white at 20% in dark mode. The class has the same specificity as before, so the arc and any colours a consumer passes
+in `className` still win. The `black` and `white` variants don't change.
+
 ## 2.8.0
 
 ### Added: dark mode (PROD-3553)
