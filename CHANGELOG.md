@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.8.2
+
+### Changed: `@vitejs/plugin-react` is a dev dependency
+
+It was listed under `dependencies`, so every app that installed Plenum also installed it, even though only
+Plenum's own test setup (`vitest.config.js`) uses it. Apps on vite 6 or later saw an "incorrect peer dependency
+vite@^4 || ^5" warning and kept an unused old plugin in their tree. It's now under `devDependencies`. Nothing in
+the published package uses it, so no component changes.
+
 ## 2.8.1
 
 ### Fixed: the `primary` Loader's track in dark mode
