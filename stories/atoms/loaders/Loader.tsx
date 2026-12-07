@@ -16,7 +16,7 @@ const Loader: React.FC<ILoaderProps> = ({ size = "lg", variant = "primary", clas
 					// the track is black at 20% in light mode and white at 20% in dark mode (--plenum-tint), so it shows on
 					// the dark page; a plain dark: class would outrank the arc and the call sites' own colours
 					variant === "primary"
-						? "border-[rgb(var(--plenum-tint)/0.2)] border-r-primary-600"
+						? "border-[rgb(var(--plenum-tint,0_0_0)/0.2)] border-r-primary-600"
 						: variant === "black"
 						? "border-transparent-black-20 border-r-black"
 						: "border-transparent-white-50 border-r-white",

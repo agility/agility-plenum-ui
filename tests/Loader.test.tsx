@@ -6,7 +6,7 @@ describe("Loader", () => {
 	it("draws the primary track from --plenum-tint, so it follows the colour mode", () => {
 		render(<Loader />);
 		const ring = screen.getByRole("status");
-		expect(ring).toHaveClass("border-[rgb(var(--plenum-tint)/0.2)]", "border-r-primary-600");
+		expect(ring).toHaveClass("border-[rgb(var(--plenum-tint,0_0_0)/0.2)]", "border-r-primary-600");
 		expect(ring).not.toHaveClass("border-transparent-black-20");
 	});
 
