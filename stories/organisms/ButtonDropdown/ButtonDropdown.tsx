@@ -78,7 +78,8 @@ const ButtonDropdown: FC<IButtonDropdownProps> = ({
 								className: cn(
 									"h-5 w-5 stroke-1 disabled:!bg-gray-50 disabled:focus-visible:ring-0",
 									{
-										"text-white": button.actionType === "primary",
+										"text-white": !dropDown.disabled && button.actionType === "primary",
+										"text-on-primary-disabled": dropDown.disabled && button.actionType === "primary",
 										"text-primary-300": dropDown.disabled && button.actionType === "secondary",
 										"text-gray-300": dropDown.disabled && button.actionType === "alternative",
 
@@ -100,7 +101,7 @@ const ButtonDropdown: FC<IButtonDropdownProps> = ({
 						button.actionType === "primary"
 							? cn(
 									"border-primary-600 bg-primary-600 focus-visible:ring-offset-1 focus-visible:ring-offset-white !text-white  hover:border-primary-700 hover:bg-primary-700 active:!border-primary-800 active:bg-primary-800 fill-white",
-									"disabled:bg-primary-300 disabled:text-white disabled:hover:none disabled:active:bg-primary-300 disabled:border-primary-300"
+									"disabled:bg-primary-300 disabled:text-on-primary-disabled disabled:hover:none disabled:active:bg-primary-300 disabled:border-transparent"
 							  )
 							: "",
 						button.actionType === "secondary"

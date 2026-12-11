@@ -168,6 +168,9 @@ const PRIMARY_TEXT_DARK = "#8FB2FB";
 const PRIMARY_LINE_DARK = "#5C8DF8";
 /** The primary's tints in dark mode (selected rows, chips). */
 const primaryTintsDark = { 50: "#172138", 100: "#1B2A4A", 200: "#213868" };
+/** The disabled primary button in dark mode: the primary-200 tint, with blue text at 60% over it. */
+const PRIMARY_DISABLED_FILL_DARK = primaryTintsDark[200];
+const PRIMARY_DISABLED_LABEL_DARK = "#6381C0";
 
 const mix = (hex, overHex, strength) => {
 	const a = hex.replace("#", "");
@@ -254,6 +257,14 @@ function buildTheme(palette) {
 	dark["--plenum-text-primary"] = toChannels(PRIMARY_TEXT_DARK);
 	dark["--plenum-line-primary"] = toChannels(PRIMARY_LINE_DARK);
 	for (const [step, hex] of Object.entries(primaryTintsDark)) dark[`--primary-${step}`] = toChannels(hex);
+
+	// The disabled primary button. bg-primary-300 is its fill; light blue-300 is brighter than the enabled
+	// blue-600 on the dark page, so in dark mode the fill is the dark primary-200 tint and the label (the
+	// text-on-primary-disabled class) is blue text at 60% over it. Light falls back to blue-300 and white.
+	backgroundColor["primary-300"] = `rgb(var(--plenum-bg-primary-300, var(--primary-300)) / <alpha-value>)`;
+	dark["--plenum-bg-primary-300"] = toChannels(PRIMARY_DISABLED_FILL_DARK);
+	textColor["on-primary-disabled"] = `rgb(var(--plenum-text-on-primary-disabled, 255 255 255) / <alpha-value>)`;
+	dark["--plenum-text-on-primary-disabled"] = toChannels(PRIMARY_DISABLED_LABEL_DARK);
 
 	return { colors, textColor, backgroundColor, lineColor, light, dark, raised };
 }

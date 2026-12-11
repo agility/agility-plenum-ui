@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.8.3
+
+### Fixed: the disabled primary button in dark mode
+
+A disabled primary button kept the light-mode `bg-primary-300` fill (`#8FB2FB`) in dark mode. On the dark page that
+fill is brighter than the enabled blue-600 (8.3:1 against the page, against 2.8:1), so the disabled button looked
+like the main action, and its white label read at 2.1:1.
+
+In dark mode only:
+
+-   `bg-primary-300` is the dark primary tint (`#213868`, the same as dark `primary-200`).
+-   A new text colour, `text-on-primary-disabled`, is the disabled label: blue text at 60% (`#6381C0`) in dark mode,
+    white in light mode.
+-   `Button` (`actionType="primary"`) uses it for the disabled label and icon. `ButtonDropdown`'s primary trigger
+    uses it for its disabled label and chevron, and its disabled border is transparent so it doesn't draw a blue
+    edge around the dark fill.
+
+Light mode doesn't change: `bg-primary-300` is still `#8FB2FB` and the label is still white. Consumers that use
+`bg-primary-300` themselves get the dark tint in dark mode too.
+
 ## 2.8.2
 
 ### Changed: `@vitejs/plugin-react` is a dev dependency
