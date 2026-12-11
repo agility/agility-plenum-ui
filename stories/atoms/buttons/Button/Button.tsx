@@ -61,7 +61,12 @@ const _Button = (
 	// compact size — icon-only buttons and explicit size="xs"/"sm" call sites keep their own width.
 	const applyMinWidth = !!label && size !== "xs" && size !== "sm";
 	let iconStyles = cn(
-		{ "text-white h-5 w-5 stroke-[1.5]": actionType === "primary" || actionType === "danger" },
+		{
+			"text-white h-5 w-5 stroke-[1.5]":
+				(actionType === "primary" && !props.disabled) || actionType === "danger"
+		},
+		// a disabled primary's icon matches its label (dimmed in dark mode, white in light)
+		{ "text-on-primary-disabled h-5 w-5 stroke-[1.5]": actionType === "primary" && !!props.disabled },
 		{ "text-primary-700 h-5 w-5 stroke-[1.5]": actionType === "secondary" },
 		{ "text-gray-400 h-5 w-5 stroke-[1.5]": actionType === "alternative" },
 		{ "text-transparent-black-40 h-5 w-5 stroke-[1.5]": actionType === "warning" }
@@ -102,7 +107,7 @@ const _Button = (
 						{ "px-[17px] py-[9px] text-base": resolvedSize === "lg" },
 						{ "px-[25px] py-[13px] text-base": resolvedSize === "xl" },
 						{
-							"bg-primary-600 text-white focus-visible:ring-offset-1 focus-visible:ring-offset-white hover:border-primary-700 hover:bg-primary-700 disabled:bg-primary-300 disabled:hover:bg-primary-300 disabled:focus-visible:ring-0":
+							"bg-primary-600 text-white focus-visible:ring-offset-1 focus-visible:ring-offset-white hover:border-primary-700 hover:bg-primary-700 disabled:bg-primary-300 disabled:hover:bg-primary-300 disabled:text-on-primary-disabled disabled:focus-visible:ring-0":
 								actionType === "primary"
 						},
 						{
@@ -185,7 +190,7 @@ const _Button = (
 					{ "text-base": resolvedSize === "lg" },
 					{ "text-base": resolvedSize === "xl" },
 					{
-						"bg-primary-600 text-white focus-visible:ring-offset-1 focus-visible:ring-offset-white hover:border-primary-700 hover:bg-primary-700 disabled:bg-primary-300 disabled:hover:bg-primary-300 disabled:focus-visible:ring-0":
+						"bg-primary-600 text-white focus-visible:ring-offset-1 focus-visible:ring-offset-white hover:border-primary-700 hover:bg-primary-700 disabled:bg-primary-300 disabled:hover:bg-primary-300 disabled:text-on-primary-disabled disabled:focus-visible:ring-0":
 							actionType === "primary"
 					},
 					{

@@ -73,6 +73,18 @@ describe("colour mode: the classes read the variables", () => {
 		expect(theme.borderColor.DEFAULT).toBe("rgb(var(--plenum-gray-200) / <alpha-value>)");
 	});
 
+	it("only sets the disabled primary's variables in dark mode, so light keeps blue-300 and white", () => {
+		expect(light["--plenum-bg-primary-300"]).toBeUndefined();
+		expect(light["--plenum-text-on-primary-disabled"]).toBeUndefined();
+		const theme = resolveConfig({ content: [], presets: [preset] }).theme;
+		expect(theme.backgroundColor["primary-300"]).toBe(
+			"rgb(var(--plenum-bg-primary-300, var(--primary-300)) / <alpha-value>)"
+		);
+		expect(theme.textColor["on-primary-disabled"]).toBe(
+			"rgb(var(--plenum-text-on-primary-disabled, 255 255 255) / <alpha-value>)"
+		);
+	});
+
 	it("keeps text-white white and the primary background on --primary-*", () => {
 		expect(theme.textColor.white).toBe("rgb(255 255 255 / <alpha-value>)");
 		expect(theme.backgroundColor["primary-600"]).toBe("rgb(var(--primary-600) / <alpha-value>)");
@@ -134,6 +146,19 @@ describe("colour mode: dark meets WCAG AA", () => {
 			).toBeGreaterThanOrEqual(4.5);
 		}
 		expect(contrast("#FFFFFF", palette["blue-600"])).toBeGreaterThanOrEqual(4.5);
+	});
+
+	it("the disabled primary button is quieter than the enabled one, on the page and in dialogs", () => {
+		const fill = toHex(dark["--plenum-bg-primary-300"]);
+		const label = toHex(dark["--plenum-text-on-primary-disabled"]);
+		for (const surface of [page, surfaces.raised]) {
+			expect(contrast(fill, surface), `disabled fill on ${surface}`).toBeLessThan(
+				contrast(palette["blue-600"], surface)
+			);
+		}
+		// disabled controls are exempt from WCAG's text minimum; the label still reads at 2.5:1 or more
+		expect(contrast(label, fill)).toBeGreaterThanOrEqual(2.5);
+		expect(contrast(label, fill)).toBeLessThan(contrast("#FFFFFF", palette["blue-600"]));
 	});
 
 	it("mixes status tints over the dark page", () => {
